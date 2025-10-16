@@ -48,52 +48,19 @@ serve(async (req) => {
     // URL do Google Apps Script Web App
     // IMPORTANTE: Você precisa criar um Web App no Google Apps Script da sua planilha
     // Veja as instruções no console quando esta função for executada
-    const GOOGLE_SCRIPT_URL = Deno.env.get('GOOGLE_SCRIPT_URL') || '';
+    const RAW_GOOGLE_SCRIPT = (Deno.env.get('GOOGLE_SCRIPT_URL') || '').trim();
+    const GOOGLE_SCRIPT_URL = RAW_GOOGLE_SCRIPT
+      ? (RAW_GOOGLE_SCRIPT.startsWith('http')
+          ? RAW_GOOGLE_SCRIPT
+          : `https://script.google.com/macros/s/${RAW_GOOGLE_SCRIPT}/exec`)
+      : '';
     
     if (!GOOGLE_SCRIPT_URL) {
-      console.error(`
-========================================
-CONFIGURAÇÃO NECESSÁRIA - Google Sheets
-========================================
-
-Para salvar dados no Google Sheets, você precisa criar um Google Apps Script Web App:
-
-1. Abra sua planilha: https://docs.google.com/spreadsheets/d/15MTyQL3T9j8dZEMXD6jKlYXrQQZq2eRAErxaW34B2jA/edit
-
-2. Clique em "Extensões" > "Apps Script"
-
-3. Cole este código:
-
-function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
-  
-  sheet.appendRow([data.nome, data.email, data.dataHora]);
-  
-  return ContentService.createTextOutput(JSON.stringify({
-    success: true,
-    message: "Dados salvos com sucesso"
-  })).setMimeType(ContentService.MimeType.JSON);
-}
-
-4. Clique em "Implantar" > "Nova implantação"
-
-5. Selecione "Aplicativo da Web"
-
-6. Configure:
-   - Executar como: Eu (seu email)
-   - Quem tem acesso: Qualquer pessoa
-
-7. Clique em "Implantar" e copie o URL
-
-8. Adicione o secret GOOGLE_SCRIPT_URL com a URL copiada
-
-========================================
-      `);
+      console.error(`\nCONFIGURAÇÃO NECESSÁRIA - Google Sheets\nCrie um Web App no Apps Script da planilha e use a URL completa (termina com /exec) ou apenas o ID (AKfycb...).`);
       throw new Error("Configure GOOGLE_SCRIPT_URL primeiro. Veja as instruções no log.");
     }
 
-    console.log('Enviando dados para Google Sheets:', { nome, email, dataHora });
+    console.log('Enviando dados para Google Sheets via:', GOOGLE_SCRIPT_URL);
 
     // Enviar dados para o Google Apps Script
     const sheetsResponse = await fetch(GOOGLE_SCRIPT_URL, {
