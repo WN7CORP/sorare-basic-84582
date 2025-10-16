@@ -81,8 +81,8 @@ const AcessoDesktop = () => {
       if (error) throw error;
 
       toast({
-        title: "Solicitação enviada com sucesso!",
-        description: "Enviamos as instruções de acesso para seu e-mail.",
+        title: "Acesso enviado!",
+        description: "Por favor, verifique seu e-mail.",
       });
 
       reset();
