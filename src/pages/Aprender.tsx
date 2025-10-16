@@ -1,9 +1,11 @@
 import { useNavigate } from "react-router-dom";
-import { GraduationCap, Video, Sparkles, Scale, FileText, Calendar } from "lucide-react";
+import { GraduationCap, Video, Sparkles, Scale, FileText, Calendar, Monitor } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const Aprender = () => {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   const opcoes = [
     {
@@ -60,6 +62,16 @@ const Aprender = () => {
       iconBg: "bg-indigo-600 shadow-lg shadow-indigo-500/50",
       glowColor: "rgb(79, 70, 229)",
     },
+    {
+      id: "acesso-desktop",
+      titulo: "Acesso Desktop",
+      descricao: "Solicite acesso à plataforma completa para desktop",
+      icon: Monitor,
+      path: "/acesso-desktop",
+      iconBg: "bg-cyan-600 shadow-lg shadow-cyan-500/50",
+      glowColor: "rgb(8, 145, 178)",
+      mobileOnly: true,
+    },
   ];
 
   return (
@@ -72,7 +84,9 @@ const Aprender = () => {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        {opcoes.map((opcao) => {
+        {opcoes
+          .filter((opcao) => !opcao.mobileOnly || isMobile)
+          .map((opcao) => {
           const Icon = opcao.icon;
           return (
             <Card

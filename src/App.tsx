@@ -43,6 +43,7 @@ import BibliotecaLideranca from "./pages/BibliotecaLideranca";
 import BibliotecaLiderancaLivro from "./pages/BibliotecaLiderancaLivro";
 import Bibliotecas from "./pages/Bibliotecas";
 import Aprender from "./pages/Aprender";
+import AcessoDesktop from "./pages/AcessoDesktop";
 import Analisar from "./pages/Analisar";
 import AnalisarResultado from "./pages/AnalisarResultado";
 import ResumosJuridicos from "./pages/ResumosJuridicos";
@@ -140,6 +141,7 @@ const App = () => {
             <Route path="/biblioteca-lideranca" element={<BibliotecaLideranca />} />
             <Route path="/biblioteca-lideranca/:livroId" element={<BibliotecaLiderancaLivro />} />
               <Route path="/aprender" element={<Aprender />} />
+              <Route path="/acesso-desktop" element={<AcessoDesktop />} />
               <Route path="/analisar" element={<Analisar />} />
               <Route path="/analisar/resultado" element={<AnalisarResultado />} />
               <Route path="/resumos-juridicos" element={<ResumosJuridicos />} />

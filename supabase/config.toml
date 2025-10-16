@@ -1,1 +1,4 @@
 project_id = "izspjvegxdfgkgibpyst"
+
+[functions.salvar-acesso-desktop]
+verify_jwt = false
