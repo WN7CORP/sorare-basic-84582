@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -18,24 +19,16 @@ export default {
 			}
 		},
 		extend: {
-		fontFamily: {
-			'inter': ['Inter', 'sans-serif'],
-			'apple': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'system-ui', 'sans-serif'],
-			'sans': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'system-ui', 'sans-serif'],
-		},
+			fontFamily: {
+				sans: ['Inter', 'system-ui', 'sans-serif'],
+				'serif-content': ['Source Serif 4', 'Georgia', 'serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
-				'sorare-blue': 'hsl(var(--sorare-blue))',
-				'sorare-orange': 'hsl(var(--sorare-orange))',
-				'sorare-green': 'hsl(var(--sorare-green))',
-				'sorare-purple': 'hsl(var(--sorare-purple))',
-				'sorare-teal': 'hsl(var(--sorare-teal))',
-				'sorare-red': 'hsl(var(--sorare-red))',
-				'button-hover': 'hsl(var(--button-hover))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'
@@ -74,25 +67,17 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				'sports-field': 'hsl(var(--sports-field))',
-				'sports-field-light': 'hsl(var(--sports-field-light))',
-				'sports-field-dark': 'hsl(var(--sports-field-dark))',
-				'sports-energy': 'hsl(var(--sports-energy))',
-				'sports-victory': 'hsl(var(--sports-victory))',
-				'sports-stadium': 'hsl(var(--sports-stadium))',
-			},
-			backgroundImage: {
-				'gradient-dynamic': 'var(--gradient-bg)',
-				'apple-blue': 'var(--apple-gradient-blue)',
-				'apple-gray': 'var(--apple-gradient-gray)',
-				'apple-hero': 'var(--apple-gradient-hero)',
-			},
-			boxShadow: {
-				'apple-sm': 'var(--shadow-sm)',
-				'apple': 'var(--shadow)',
-				'apple-md': 'var(--shadow-md)',
-				'apple-lg': 'var(--shadow-lg)',
-				'apple-xl': 'var(--shadow-xl)',
+				rest: {
+					blue: '#0077B6',
+					lightblue: '#90E0EF',
+					darkblue: '#03045E',
+					cyan: '#00B4D8',
+					light: '#000000',
+					dark: '#FFFFFF'
+				},
+				'navy-card': 'hsl(var(--navy-card))',
+				'navy-gradient-start': 'hsl(var(--navy-gradient-start))',
+				'navy-gradient-end': 'hsl(var(--navy-gradient-end))'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -115,11 +100,23 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'fade-in': {
+					'0%': {
+						opacity: '0',
+						transform: 'translateY(10px)'
+					},
+					'100%': {
+						opacity: '1',
+						transform: 'translateY(0)'
+					}
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'fade-in': 'fade-in 0.5s ease-out',
+				'spin-slow': 'spin 8s linear infinite'
 			}
 		}
 	},
