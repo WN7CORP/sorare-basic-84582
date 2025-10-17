@@ -3,7 +3,16 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, ChevronRight, Sparkles, ArrowLeft } from "lucide-react";
+import { 
+  BookOpen, 
+  Scale, 
+  Briefcase, 
+  Landmark, 
+  FileText, 
+  Shield,
+  ArrowLeft,
+  Sparkles 
+} from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const FlashcardsTemas = () => {
@@ -30,6 +39,16 @@ const FlashcardsTemas = () => {
     enabled: !!area,
   });
 
+  const temaIcons = [Scale, Briefcase, Landmark, FileText, Shield, BookOpen];
+  const temaGradients = [
+    "from-[hsl(200,60%,40%)] to-[hsl(220,65%,42%)]",
+    "from-[hsl(0,60%,40%)] to-[hsl(340,65%,38%)]",
+    "from-[hsl(160,55%,35%)] to-[hsl(150,60%,32%)]",
+    "from-[hsl(30,70%,45%)] to-[hsl(20,75%,40%)]",
+    "from-[hsl(260,60%,45%)] to-[hsl(240,65%,40%)]",
+    "from-[hsl(320,60%,42%)] to-[hsl(280,65%,45%)]",
+  ];
+
   if (!area) {
     navigate("/flashcards");
     return null;
@@ -54,65 +73,43 @@ const FlashcardsTemas = () => {
       </div>
 
       {isLoading ? (
-        <div className="space-y-3">
-          {[1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-20 w-full rounded-xl" />
+        <div className="grid grid-cols-2 gap-3">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <Skeleton key={i} className="h-32 w-full rounded-xl" />
           ))}
         </div>
       ) : (
-        <div className="space-y-3">
-          {/* Estudar Todos os Temas */}
-          <Card
-            className="cursor-pointer hover:scale-[1.02] transition-all bg-gradient-to-r from-accent to-accent/80 border-0 group"
-            onClick={() =>
-              navigate(`/flashcards/estudar?area=${encodeURIComponent(area)}`)
-            }
-          >
-            <CardContent className="p-5 flex items-center gap-4">
-              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-base text-white mb-1">
-                  Estudar Todos os Temas
-                </h3>
-                <p className="text-sm text-white/80">
-                  {temas?.reduce((sum, t) => sum + t.count, 0) || 0} flashcards no total
-                </p>
-              </div>
-              <ChevronRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" />
-            </CardContent>
-          </Card>
-
-          {/* Temas Individuais */}
-          {temas?.map((item) => (
-            <Card
-              key={item.tema}
-              className="cursor-pointer hover:scale-[1.02] transition-all border-accent/20 hover:border-accent/50 bg-card group"
-              onClick={() =>
-                navigate(
-                  `/flashcards/estudar?area=${encodeURIComponent(area)}&tema=${encodeURIComponent(
-                    item.tema
-                  )}`
-                )
-              }
-            >
-              <CardContent className="p-5 flex items-center gap-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-accent/20">
-                  <BookOpen className="w-6 h-6 text-accent" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-base text-foreground mb-1">
+        <div className="grid grid-cols-2 gap-3">
+          {temas?.map((item, index) => {
+            const Icon = temaIcons[index % temaIcons.length];
+            const gradient = temaGradients[index % temaGradients.length];
+            
+            return (
+              <Card
+                key={item.tema}
+                className={`cursor-pointer hover:scale-[1.02] transition-all bg-gradient-to-br ${gradient} border-0 group`}
+                onClick={() =>
+                  navigate(
+                    `/flashcards/estudar?area=${encodeURIComponent(area)}&tema=${encodeURIComponent(
+                      item.tema
+                    )}`
+                  )
+                }
+              >
+                <CardContent className="p-4 flex flex-col items-center text-center h-32 justify-center">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 mb-3">
+                    <Icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="font-semibold text-sm text-white mb-1 line-clamp-2">
                     {item.tema}
                   </h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-xs text-white/70">
                     {item.count} flashcard{item.count !== 1 ? "s" : ""}
                   </p>
-                </div>
-                <ChevronRight className="w-5 h-5 text-accent group-hover:translate-x-1 transition-transform" />
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       )}
     </div>
