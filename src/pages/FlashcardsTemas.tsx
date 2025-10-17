@@ -55,63 +55,65 @@ const FlashcardsTemas = () => {
   }
 
   return (
-    <div className="px-3 py-4 max-w-4xl mx-auto pb-24">
-      <Button
-        variant="ghost"
-        onClick={() => navigate("/flashcards")}
-        className="mb-4 -ml-2"
-      >
-        <ArrowLeft className="w-4 h-4 mr-2" />
-        Voltar
-      </Button>
+    <div className="min-h-screen bg-[hsl(222,47%,11%)] px-3 py-4 pb-24">
+      <div className="max-w-4xl mx-auto">
+        <Button
+          variant="ghost"
+          onClick={() => navigate("/flashcards")}
+          className="mb-4 -ml-2 text-white hover:bg-white/10"
+        >
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Voltar
+        </Button>
 
-      <div className="mb-6">
-        <h1 className="text-xl md:text-2xl font-bold mb-1">{area}</h1>
-        <p className="text-sm text-muted-foreground">
-          Escolha um tema específico ou estude todos
-        </p>
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-white mb-1">{area}</h1>
+          <p className="text-sm text-white/60">
+            Escolha um tema específico para estudar
+          </p>
+        </div>
+
+        {isLoading ? (
+          <div className="grid grid-cols-2 gap-4">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <Skeleton key={i} className="h-40 w-full rounded-2xl bg-white/5" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-4">
+            {temas?.map((item, index) => {
+              const Icon = temaIcons[index % temaIcons.length];
+              const gradient = temaGradients[index % temaGradients.length];
+              
+              return (
+                <Card
+                  key={item.tema}
+                  className={`cursor-pointer hover:scale-[1.02] transition-all bg-gradient-to-br ${gradient} border-0 group shadow-lg`}
+                  onClick={() =>
+                    navigate(
+                      `/flashcards/estudar?area=${encodeURIComponent(area)}&tema=${encodeURIComponent(
+                        item.tema
+                      )}`
+                    )
+                  }
+                >
+                  <CardContent className="p-6 flex flex-col items-center text-center h-44 justify-center">
+                    <div className="flex items-center justify-center w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm mb-4">
+                      <Icon className="w-7 h-7 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-base text-white mb-2 line-clamp-2">
+                      {item.tema}
+                    </h3>
+                    <p className="text-sm text-white/70">
+                      {item.count} questõe{item.count !== 1 ? "s" : ""}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        )}
       </div>
-
-      {isLoading ? (
-        <div className="grid grid-cols-2 gap-3">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Skeleton key={i} className="h-32 w-full rounded-xl" />
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-3">
-          {temas?.map((item, index) => {
-            const Icon = temaIcons[index % temaIcons.length];
-            const gradient = temaGradients[index % temaGradients.length];
-            
-            return (
-              <Card
-                key={item.tema}
-                className={`cursor-pointer hover:scale-[1.02] transition-all bg-gradient-to-br ${gradient} border-0 group`}
-                onClick={() =>
-                  navigate(
-                    `/flashcards/estudar?area=${encodeURIComponent(area)}&tema=${encodeURIComponent(
-                      item.tema
-                    )}`
-                  )
-                }
-              >
-                <CardContent className="p-4 flex flex-col items-center text-center h-32 justify-center">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 mb-3">
-                    <Icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-sm text-white mb-1 line-clamp-2">
-                    {item.tema}
-                  </h3>
-                  <p className="text-xs text-white/70">
-                    {item.count} flashcard{item.count !== 1 ? "s" : ""}
-                  </p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 };

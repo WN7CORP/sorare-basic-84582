@@ -62,37 +62,39 @@ const FlashcardsEstudar = () => {
   }
 
   return (
-    <div className="px-3 py-4 max-w-4xl mx-auto pb-24 min-h-screen">
-      <Button
-        variant="ghost"
-        onClick={() => navigate(`/flashcards/temas?area=${encodeURIComponent(area)}`)}
-        className="mb-4 -ml-2"
-      >
-        <ArrowLeft className="w-4 h-4 mr-2" />
-        Voltar
-      </Button>
+    <div className="min-h-screen bg-[hsl(222,47%,11%)] px-3 py-4 pb-24">
+      <div className="max-w-4xl mx-auto">
+        <Button
+          variant="ghost"
+          onClick={() => navigate(`/flashcards/temas?area=${encodeURIComponent(area)}`)}
+          className="mb-4 -ml-2 text-white hover:bg-white/10"
+        >
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Voltar
+        </Button>
 
-      <div className="mb-6">
-        <h1 className="text-xl md:text-2xl font-bold mb-1">{area}</h1>
-        {tema && (
-          <p className="text-sm text-muted-foreground">Tema: {tema}</p>
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-white mb-1">{area}</h1>
+          {tema && (
+            <p className="text-sm text-white/60">Tema: {tema}</p>
+          )}
+        </div>
+
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center py-20">
+            <Loader2 className="w-8 h-8 animate-spin text-white mb-4" />
+            <p className="text-white/60">Carregando flashcards...</p>
+          </div>
+        ) : flashcards && flashcards.length > 0 ? (
+          <FlashcardViewer flashcards={flashcards} />
+        ) : (
+          <div className="text-center py-20">
+            <p className="text-white/60">
+              Nenhum flashcard encontrado para esta seleção.
+            </p>
+          </div>
         )}
       </div>
-
-      {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-accent mb-4" />
-          <p className="text-muted-foreground">Carregando flashcards...</p>
-        </div>
-      ) : flashcards && flashcards.length > 0 ? (
-        <FlashcardViewer flashcards={flashcards} />
-      ) : (
-        <div className="text-center py-20">
-          <p className="text-muted-foreground">
-            Nenhum flashcard encontrado para esta seleção.
-          </p>
-        </div>
-      )}
     </div>
   );
 };

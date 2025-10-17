@@ -32,50 +32,52 @@ const FlashcardsAreas = () => {
   ];
 
   return (
-    <div className="px-3 py-4 max-w-4xl mx-auto pb-24">
-      <div className="mb-6">
-        <h1 className="text-xl md:text-2xl font-bold mb-1">Flashcards</h1>
-        <p className="text-sm text-muted-foreground">
-          Escolha uma área do direito para estudar
-        </p>
-      </div>
+    <div className="min-h-screen bg-[hsl(222,47%,11%)] px-3 py-4 pb-24">
+      <div className="max-w-4xl mx-auto">
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-white mb-1">Flashcards</h1>
+          <p className="text-sm text-white/60">
+            Escolha uma área do direito para estudar
+          </p>
+        </div>
 
-      {isLoading ? (
-        <div className="space-y-3">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Skeleton key={i} className="h-24 w-full rounded-xl" />
-          ))}
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {areas?.map((item, index) => (
-            <Card
-              key={item.area}
-              className={`cursor-pointer hover:scale-[1.02] transition-all bg-gradient-to-r ${
-                gradients[index % gradients.length]
-              } border-0 group`}
-              onClick={() =>
-                navigate(`/flashcards/temas?area=${encodeURIComponent(item.area)}`)
-              }
-            >
-              <CardContent className="p-5 flex items-center gap-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20">
-                  <Sparkles className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-base text-white mb-1">
-                    {item.area}
-                  </h3>
-                  <p className="text-sm text-white/80">
-                    {item.count} flashcard{item.count !== 1 ? "s" : ""} disponíve{item.count !== 1 ? "is" : "l"}
-                  </p>
-                </div>
-                <ChevronRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" />
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
+        {isLoading ? (
+          <div className="space-y-3">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <Skeleton key={i} className="h-24 w-full rounded-xl bg-white/5" />
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {areas?.map((item, index) => (
+              <Card
+                key={item.area}
+                className={`cursor-pointer hover:scale-[1.02] transition-all bg-gradient-to-r ${
+                  gradients[index % gradients.length]
+                } border-0 group shadow-lg`}
+                onClick={() =>
+                  navigate(`/flashcards/temas?area=${encodeURIComponent(item.area)}`)
+                }
+              >
+                <CardContent className="p-6 flex items-center gap-4">
+                  <div className="flex items-center justify-center w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm">
+                    <Sparkles className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg text-white mb-1">
+                      {item.area}
+                    </h3>
+                    <p className="text-sm text-white/70">
+                      {item.count} flashcard{item.count !== 1 ? "s" : ""} disponíve{item.count !== 1 ? "is" : "l"}
+                    </p>
+                  </div>
+                  <ChevronRight className="w-6 h-6 text-white group-hover:translate-x-1 transition-transform" />
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
